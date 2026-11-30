@@ -5,7 +5,10 @@ local telescopeConfig = {
         {
             "<C-p>",
             function()
-                require("telescope.builtin").git_files()
+                local builtin = require("telescope.builtin")
+                if not pcall(builtin.git_files) then
+                    builtin.find_files()
+                end
             end,
             mode = { "n", "i" },
         },
